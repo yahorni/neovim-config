@@ -79,6 +79,8 @@ vim.opt.wildignore:append("*/?build/*,*/.git/*,*/node_modules/*")
 vim.opt.clipboard = "unnamedplus"
 -- minimal lines before/after cursor
 vim.opt.scrolloff = 5
+-- scroll wrapped lines as screen lines
+vim.opt.smoothscroll = true
 -- do not autoreload changed file
 vim.opt.autoread = false
 -- highlight current line
@@ -96,8 +98,6 @@ vim.opt.shortmess = "atT"
 -- text width
 vim.opt.textwidth = 120
 vim.opt.colorcolumn = "+0" -- can cause slowdown
--- window title
-vim.opt.title = true       -- causes nvim to black screen in raw console
 -- make buffer hidden when it's abandoned
 vim.opt.hidden = true
 -- keep signcolumn on
@@ -111,18 +111,27 @@ vim.opt.pumheight = 10
 vim.opt.updatetime = 250
 -- decrease timeout length
 vim.opt.timeoutlen = 700
--- extended color support
-vim.opt.termguicolors = true -- makes everything ugly in raw console
 -- add/subtract numbers
 vim.opt.nrformats = "bin,hex,unsigned"
 -- spell (spellfile: ~/.local/share/nvim/site/spell/en.utf-8.add)
 vim.opt.spell = true
 vim.opt.spelllang = ""
 vim.opt.spellcapcheck = ""
+-- raw console incompatible options
+if vim.env.DISPLAY or vim.env.WAYLAND_DISPLAY then
+  -- window title (black screen in raw console)
+  vim.opt.title = true
+  -- extended color support (ugly colors in raw console)
+  vim.opt.termguicolors = true
+end
 --- }}}
 
 -- {{{ [[ Colorscheme ]]
-vim.o.background = "light"
+if vim.env.DISPLAY or vim.env.WAYLAND_DISPLAY then
+  vim.o.background = "light"
+else
+  vim.o.background = "dark"
+end
 vim.cmd("colorscheme retrobox")
 -- }}}
 
